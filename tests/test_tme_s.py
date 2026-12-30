@@ -48,6 +48,13 @@ class TmeS(unittest.TestCase):
         self.assertTrue(sum(bool(p["text"]) for p in posts) >= 15)
         self.assertNotIn("<", "".join(p["text"] for p in posts))
 
+    def test_reply_text_is_not_the_quote(self):
+        page = ('<div class="tgme_widget_message_wrap"><div data-post="c/6">'
+                '<a class="tgme_widget_message_reply user-color-default" href="https://t.me/c/5">'
+                '<div class="tgme_widget_message_text js-message_reply_text" dir="auto">quoted</div></a>'
+                '<div class="tgme_widget_message_text js-message_text" dir="auto">own</div></div></div>')
+        self.assertEqual(tme_s.parse(page)[0]["text"], "own")
+
     def test_newest_first(self):
         self.assertEqual(ids(run("durov")), P1)
 
