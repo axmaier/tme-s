@@ -26,6 +26,8 @@ def parse(page):
         pid = re.search(r'data-post="([^"]+)"', block)
         if not pid:
             continue
+        # a reply quotes the parent post first, in a block with the same tgme_widget_message_text class
+        block = re.sub(r'<a class="tgme_widget_message_reply.*?</a>', "", block, flags=re.S)
         text = re.search(r'tgme_widget_message_text[^>]*>(.*?)</div>', block, re.S)
         when = re.search(r'<time datetime="([^"]+)"', block)
         views = re.search(r'tgme_widget_message_views">([^<]+)<', block)
